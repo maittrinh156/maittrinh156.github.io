@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#faf9f6"/><path d="M12 15h40v7H36v29h-8V22H12z" fill="#2457a7"/><path d="M45 34h7v17h-7z" fill="#242422"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Robot</title>
+  <g fill="#2457a7">
+    <rect x="12" y="22" width="40" height="34" rx="8"/>
+    <rect x="5" y="33" width="5" height="13" rx="2"/>
+    <rect x="54" y="33" width="5" height="13" rx="2"/>
+    <rect x="30" y="12" width="4" height="12" rx="2"/>
+    <circle cx="32" cy="9" r="5"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="24" cy="36" r="4"/>
+    <circle cx="40" cy="36" r="4"/>
+    <rect x="24" y="46" width="16" height="4" rx="2"/>
+  </g>
+</svg>

@@ -4,4 +4,4 @@ The page is an original implementation inspired by the concise academic structur
 
 `assets/images/profile.jpg` is the user's supplied profile photograph, copied without alteration. Its displayed framing is controlled by CSS.
 
-Biography, research, experience, education, and publication details come from the user's CV and research statement. The user confirmed acceptance at ICLR 2027. The favicon was created for this website.
+Biography, research, experience, education, and publication details come from the user's CV and research statement. The user confirmed acceptance at ICLR 2027. The blue robot favicon is an original SVG created for this website, with no paid assets or third-party icon dependencies.
