@@ -4,4 +4,25 @@ The page is an original implementation inspired by the concise academic structur
 
 `assets/images/profile.jpg` is the user's supplied profile photograph, copied without alteration. Its displayed framing is controlled by CSS.
 
+`assets/images/iclr-navigation-preview.gif` is a 320px, 10 fps conversion of the user's supplied `map_camera_episode_964_rpgpd.mp4`, retaining the full 20-second simulation. `assets/images/iclr-video-poster.jpg` is a still frame extracted from it for reduced-motion preferences.
+
+The GitHub mark in `assets/icons/sprite.svg` comes from [GitHub's Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), used under the MIT license. The full notice is retained in `assets/icons/OCTICONS-LICENSE.txt`. The remaining SVG symbols are original illustrations for awards and links.
+
 Biography, research, experience, education, and publication details come from the user's CV and research statement. The user confirmed acceptance at ICLR 2027. The blue robot favicon is an original SVG created for this website, with no paid assets or third-party icon dependencies.
+
+## Organization logos
+
+Organization logos retain their source colors and proportions. They identify the listed affiliations and award; trademarks and other rights remain with their respective owners. Downloaded assets are stored locally, without third-party image requests on page load.
+
+- `assets/logos/vinrobotics.svg`: [VinRobotics official website](https://vinrobotics.net/introduction), [original SVG](https://d3ua5x8wkveuo2.cloudfront.net/logo_with_text_2ca8be46af.svg), unchanged.
+- `assets/logos/vinmotion-gradient.png`: VinMotion gradient logo, downloaded unchanged from the [ITviec image selected by the user](https://itviec.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NjkwNzQ0MCwicHVyIjoiYmxvYl9pZCJ9fQ==--30f00460b3d669f2e3ae8b5a3498f5498426d98a/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJwbmciLCJyZXNpemVfdG9fbGltaXQiOlszMDAsMzAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--aa1464e8e6bcd982de6964c22807119ec733febd/logo%20-%20Gradient%20-%201.png).
+- `assets/logos/realtime-robotics.svg`: [RT Robotics official website](https://rtrobotics.com/), [original monogram](https://rtrobotics.com/brand/rtr-monogram.svg), unchanged. This identifies the drone company with a Vietnam R&D center.
+- `assets/logos/thoughtworks.png`: [Thoughtworks official brand page](https://www.thoughtworks.com/about-us/brand), [original 512px brand icon](https://www.thoughtworks.com/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/android-chrome-512x512.png), unchanged.
+- `assets/logos/visenze.png`: ViSenze, [company-uploaded logo on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ViSenze_logo_file.png), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), unchanged.
+- `assets/logos/hcmus.png`: [University of Science official English website](https://en.hcmus.edu.vn/), [original logo](https://en.hcmus.edu.vn/wp-content/uploads/2023/08/Logo-TA.png), unchanged.
+- `assets/logos/icpc.svg`: ICPC Foundation, [official press page](https://news.icpc.global/press/), [original SVG](https://news.icpc.global/icpc_foundation.svg), unchanged.
+
+- `assets/logos/scpc.png`: Samsung Collegiate Programming Cup logo, from [Samsung Research’s 2018 SCPC page](https://research.samsung.com/2018scpc), [original image](https://cdn.codeground.org/nsr/lsr/images/newsevent/scpc/m_scpc_logo.png), unchanged.
+
+- `assets/logos/github.png`: GitHub's official black mark from its [logo assets](https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png), displayed unchanged for the profile link. See the [GitHub brand toolkit](https://brand.github.com/foundations/logo).
+- `assets/logos/gmail.png`: Google's full-color Gmail icon from its [official branding asset server](https://www.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png), displayed unchanged for the email link.

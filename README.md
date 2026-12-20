@@ -1,4 +1,4 @@
-# Trinh Huynh - personal website
+# Ha Mai Trinh Huynh - personal website
 
 A simple academic homepage for GitHub Pages. Plain HTML and CSS, with no JavaScript or build dependencies.
 
@@ -14,6 +14,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open <http://127.0.0.1:8000>, or open `index.html` directly.
 
+Use the local server for the icon preview: SVG symbols load from `assets/icons/sprite.svg` and browsers may block them when opening HTML directly from disk. Changes remain local until explicitly approved for publishing.
+
 ## Live website and source
 
 - Website: <https://maittrinh156.github.io/>
@@ -28,6 +30,9 @@ To create another copy, put these website files in a dedicated `YOUR-USERNAME.gi
 - `index.html`: biography, publication, experience, education, honors and awards, and links.
 - `style.css`: colors, typography, and spacing.
 - `assets/images/profile.jpg`: your supplied portrait. CSS frames it without modifying the source image.
+- `assets/images/iclr-navigation-preview.gif`: looping simulation preview converted from your MP4 at 320px and 10 fps, retaining the full 20 seconds. Reduced-motion preferences show a still frame.
+- `assets/logos/`: actual organization logos for workplaces, education, SCPC, and ICPC. Sources are recorded in `CREDITS.md`.
+- `assets/icons/sprite.svg`: remaining award and link icons. Profile links use locally stored GitHub and Gmail brand images in `assets/logos/`. The older Octicons mark remains in the sprite with its MIT license beside it.
 
 The page uses the current role: **Research Engineer at VinRobotics**. Update the opening text when a PhD affiliation is confirmed. No CV file is attached or included in the deployment package.
 

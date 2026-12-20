@@ -49,6 +49,7 @@ class SiteParser(HTMLParser):
 
 def main():
     pages = {}
+    svg_ids = {}
     errors = []
     reference_count = 0
     for path in ROOT.glob('*.html'):
@@ -60,6 +61,9 @@ def main():
             errors.append(f'{path.name}: expected one h1 and one main landmark')
         if parser.stack:
             errors.append(f'{path.name}: unclosed elements: {parser.stack}')
+    for asset in (ROOT / 'assets').rglob('*.svg'):
+        svg = ET.parse(asset)
+        svg_ids[asset.resolve()] = {element.get('id') for element in svg.iter() if element.get('id')}
     for path, parser in pages.items():
         reference_count += len(parser.references)
         for reference in parser.references:
@@ -73,8 +77,8 @@ def main():
                 errors.append(f'{path.name}: missing file: {reference}')
             if url.fragment and target in pages and url.fragment not in pages[target].ids:
                 errors.append(f'{path.name}: missing anchor target: {reference}')
-    for asset in (ROOT / 'assets/images').glob('*.svg'):
-        ET.parse(asset)
+            if url.fragment and target in svg_ids and url.fragment not in svg_ids[target]:
+                errors.append(f'{path.name}: missing SVG symbol: {reference}')
     css = (ROOT / 'style.css').read_text()
     if css.count('{') != css.count('}'):
         errors.append('Unbalanced stylesheet blocks')
