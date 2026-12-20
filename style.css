@@ -31,7 +31,9 @@ nav a, .paper-links a { display: inline-flex; align-items: center; gap: 7px; }
 .profile-link-icon.github-icon { width: 36px; height: 36px; }
 nav a { width: 36px; height: 36px; justify-content: center; }
 .publication { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 22px; align-items: start; }
-.publication-preview { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; margin-top: 4px; }
+.publication-preview { display: block; margin: 4px 0 0; }
+.publication-preview picture { overflow: hidden; border: 1px solid var(--line); border-radius: 5px; }
+.publication-preview figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .publication-preview picture, .publication-preview img { display: block; width: 100%; height: auto; }
 .publication-info { min-width: 0; }
 section { margin-top: 32px; }
