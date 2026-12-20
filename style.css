@@ -27,9 +27,9 @@ nav, .paper-links { display: flex; flex-wrap: wrap; gap: 18px; }
 nav { gap: 4px; margin-top: 8px; margin-bottom: 24px; }
 .icon { display: inline-block; width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 nav a, .paper-links a { display: inline-flex; align-items: center; gap: 7px; }
-.profile-link-icon { display: block; width: 36px; height: 36px; flex: none; object-fit: contain; }
-.profile-link-icon.github-icon { width: 44px; height: 44px; }
-nav a { width: 44px; height: 44px; justify-content: center; }
+.profile-link-icon { display: block; width: 30px; height: 30px; flex: none; object-fit: contain; }
+.profile-link-icon.github-icon { width: 36px; height: 36px; }
+nav a { width: 36px; height: 36px; justify-content: center; }
 .publication { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 22px; align-items: start; }
 .publication-preview { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; margin-top: 4px; }
 .publication-preview picture, .publication-preview img { display: block; width: 100%; height: auto; }
