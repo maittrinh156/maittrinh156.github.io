@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RPD-PPO: regularised primal-dual PPO for stable and safe humanoid navigation, presented by Ha Mai Trinh Huynh.">
+  <title>RPD-PPO | Ha Mai Trinh Huynh</title>
+  <link rel="icon" href="assets/images/favicon.svg?v=robot-1" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=contents-header-aligned-1">
+  <script src="site.js?v=home-columns-1" defer></script>
+  <script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html?restore=home">Home</a>
+      <span class="current-page" aria-current="page">RPD-PPO</span>
+    </nav>
+  </header>
+  <div class="work-toolbar">
+    <aside class="work-contents">
+      <div class="contents-header">
+        <a class="back-home" href="index.html?restore=home" aria-label="Back to your previous position on Home" data-tooltip="Back to Home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+      </div>
+      <nav aria-label="Page contents">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#method">Method</a>
+        <a href="#contributions">Contributions</a>
+        <a href="#setup">Experimental setup</a>
+        <a href="#results">Results</a>
+        <a href="#takeaway">Takeaway</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </aside>
+  </div>
+  <main id="main" class="work-page">
+    <header class="work-header">
+      <p class="project-label">RPD-PPO</p>
+      <h1>Regularised Constrained PPO for Stable and Safe Humanoid Navigation</h1>
+      <p class="work-intro">Regularised primal-dual optimisation for navigation among static and dynamic obstacles with the Unitree G1 humanoid.</p>
+    </header>
+<section class="section section-compact" id="overview"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths"><div class="notification tldr-box">
+    <h2 class="title is-4 mb-3">At a glance</h2>
+    <ul class="tldr-list">
+      <li>We formulate humanoid navigation as a <strong>constrained Markov decision process (CMDP)</strong> with explicit safety and comfort constraints.</li>
+      <li>We propose <strong>RPD-PPO</strong>, combining PPO-Clip with entropy-regularised policy updates and shrinkage-regularised multiplier updates.</li>
+      <li>In Isaac Sim experiments with a Unitree G1 humanoid, RPD-PPO improves final-policy constraint satisfaction over PPO, PPO-Lagrangian, and P3O while maintaining competitive navigation performance.</li>
+    </ul>
+  </div></div></div></div></section>
+    <section class="section section-compact" id="abstract"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3 has-text-centered">Abstract</h2>
+      <div class="content has-text-justified">
+        <p>There is an increasing trend of deploying humanoid robots as general-purpose service agents in indoor environments shared with multiple human users. Unlike conventional robot navigation settings, such environments introduce a distinct challenge: humans must not be treated as static obstacles, but as dynamic agents with their own trajectories, personal space, and safety requirements.</p>
+        <p>Violating these requirements through collisions, excessive proximity, or abrupt motions poses direct risks to human well-being and undermines user trust. We formulate this problem as a constrained Markov decision process, where the robot must optimise navigation performance while satisfying explicit safety and comfort constraints.</p>
+        <p>Common PPO-based navigation methods often handle safety through fixed scalarised rewards or heuristic constrained updates. However, these approaches can still lead to constraint violation and lack last-iterate stability for the final deployed policy. To address this limitation, we propose <strong>Regularised Primal-Dual PPO (RPD-PPO)</strong>, a practical safe PPO algorithm rooted in regularised policy-gradient primal-dual theory.</p>
+        <p>RPD-PPO keeps PPO-Clip as the policy optimiser, while regularising both the policy and multiplier updates to stabilise constrained training. In humanoid navigation with static and dynamic obstacles, RPD-PPO improves final-policy constraint satisfaction over PPO-based baselines while maintaining competitive navigation efficiency.</p>
+      </div>
+    </div></div></div></section>
+
+    <section class="section section-compact" id="motivation"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3 has-text-centered">Motivation</h2>
+      <div class="content has-text-justified">
+        <p>Humanoid navigation in shared indoor spaces requires more than goal reaching. The robot must:</p>
+        <ul><li>avoid static obstacles such as walls and furniture,</li><li>maintain safe distance from nearby moving humans,</li><li>react to dynamic obstacles with uncertain future motion,</li><li>produce smooth and natural humanoid motion, and</li><li>satisfy safety constraints for the final policy used at deployment.</li></ul>
+        <p>A common approach is to train PPO with a fixed shaped reward:</p>
+        <div class="equation-block">\[r(s,a) - \lambda^\top c(s,a),\]</div>
+        <p>where the cost vector \(c\) encodes safety penalties. This is simple, but it reduces a constrained problem to a single unconstrained reward-shaping problem. In general, this reduction is incorrect. A fixed scalarised reward represents one static tradeoff between task performance and safety, while a CMDP requires explicit constraint satisfaction.</p>
+        <p class="key-statement">This mismatch is the <strong>scalarisation fallacy</strong>: safe navigation cannot be reliably solved by tuning a single fixed penalty coefficient.</p>
+      </div>
+    </div></div></div></section>
+
+    <section class="section section-compact" id="method"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3 has-text-centered">Method Overview</h2>
+      <p class="method-intro has-text-centered">RPD-PPO closes the loop between navigation performance and explicit safety constraints.</p>
+
+      <figure class="method-figure">
+        <img src="assets/rpd-ppo/figures/method-overview/method-overview.svg" alt="RPD-PPO interaction loop and regularised primal-dual optimisation diagram">
+        <figcaption><strong>Figure 1.</strong> Overview of RPD-PPO. The top loop maps the structured navigation state to a reference velocity and returns reward, safety costs, and the next state. The lower loop solves the CMDP by coupling an entropy-regularised PPO policy update with a shrinkage-regularised multiplier update.</figcaption>
+      </figure>
+
+      <div class="content has-text-justified method-subsection">
+        <p>The diagram is read from top to bottom. In the interaction loop, the stochastic policy samples a reference-velocity action from the current state. The environment then returns the task reward and four cost channels: LiDAR proximity, dynamic-agent proximity, motion smoothness, and forward-motion safety. In the optimisation loop, estimated constraint returns move the dual multipliers according to constraint violation, while the updated multipliers reweight the costs used by the next PPO policy update. This feedback lets RPD-PPO adapt its safety tradeoff instead of fixing one penalty coefficient before training.</p>
+      </div>
+
+      <h3 class="title is-4 method-subsection-title">CMDP formulation</h3>
+      <div class="content has-text-justified method-subsection">
+        <p>
+          We formulate safe humanoid navigation as a discounted constrained Markov decision process. The policy maximises navigation reward while satisfying explicit safety and comfort constraints:
+          \[
+            \max_{\pi} V_r^\pi(\rho)
+            \quad \text{s.t.} \quad
+            V_{c_i}^\pi(\rho) \leq \alpha_i,\quad i \in [I].
+          \]
+          The state and cost channels annotated in the figure are
+          \[
+            s = (s_{\text{robot}}, s_{\text{lidar}}, s_{\text{dyn}}, s_{\text{goal}}, a_{\text{past}}),
+            \qquad
+            c = (c_{\text{lidar}}, c_{\text{dyn}}, c_{\text{smooth}}, c_{\text{fw}}).
+          \]
+          Here, the state combines robot pose and motion, LiDAR observations, nearby dynamic-obstacle positions and velocities, the navigation goal, and the previous action. The four costs respectively penalise unsafe static-obstacle proximity, unsafe dynamic-agent proximity, abrupt command changes, and unsafe forward motion. The policy maps this state to a reference velocity command.
+        </p>
+      </div>
+
+      <h3 class="title is-4 method-subsection-title">Regularised policy update</h3>
+      <div class="content has-text-justified method-subsection">
+        <p>
+          The policy is trained with PPO-Clip using a shaped signal that combines task reward, multiplier-weighted safety costs, and policy entropy:
+          \[
+            z_k(s,a)
+            = r(s,a) - \lambda_k^\top c(s,a)
+            + \tau\bigl(-\log \pi_{\theta_k}(a|s)\bigr).
+          \]
+          Here, \(\psi^{\pi_{\theta_k}}(s,a)=-\log \pi_{\theta_k}(a\mid s)\) is the action surprisal whose expectation is policy entropy. The coefficient \(\tau\) controls the strength of this primal regularisation: it discourages premature policy collapse and smooths optimisation while retaining the standard PPO training pipeline.
+        </p>
+      </div>
+
+      <h3 class="title is-4 method-subsection-title">Regularised multiplier update</h3>
+      <div class="content has-text-justified method-subsection">
+        <p>
+          Constraint multipliers are adapted from measured violations using a shrinkage-regularised dual step:
+          \[
+            \lambda_{k+1}
+            = \Pi_{\Lambda}\left(
+              (1-\eta_\lambda \tau)\lambda_k
+              + \eta_\lambda\left(
+                \widehat V_c^{\pi_k}(\rho) - \alpha
+              \right)
+            \right).
+          \]
+          The vector \(\widehat V_c^{\pi_k}(\rho)-\alpha\) measures estimated constraint violation: positive components increase their multipliers and negative components decrease them. Projection \(\Pi_\Lambda\) keeps the multipliers in the feasible dual set, while the factor \(1-\eta_\lambda\tau\) provides shrinkage that damps oscillations. Regularising both the policy and multiplier updates is the central distinction between RPD-PPO and the compared constrained PPO baselines.
+        </p>
+      </div>
+
+      <h3 class="title is-4 comparison-title">What changes across methods?</h3>
+      <div class="table-container comparison-wrap"><table class="table is-fullwidth comparison-table">
+        <thead><tr><th>Method</th><th>Explicit constraints</th><th>Policy regularisation</th><th>Dual regularisation</th></tr></thead>
+        <tbody>
+          <tr><td>PPO</td><td><span class="status no">No</span></td><td><span class="status no">No</span></td><td><span class="status na">-</span></td></tr>
+          <tr><td>PPO-Lagrangian</td><td><span class="status yes">Yes</span></td><td><span class="status no">No</span></td><td><span class="status no">No</span></td></tr>
+          <tr><td>P3O</td><td><span class="status yes">Yes</span></td><td><span class="status no">No</span></td><td><span class="status no">No</span></td></tr>
+          <tr class="is-highlighted"><td><strong>RPD-PPO</strong></td><td><span class="status yes">Yes</span></td><td><span class="status yes">Yes</span></td><td><span class="status yes">Yes</span></td></tr>
+        </tbody>
+      </table></div>
+    </div></div></div></section>
+
+    <section class="section section-compact" id="contributions"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3 has-text-centered">Key Contributions</h2>
+      <div class="contribution-list">
+        <article class="contribution-row">
+          <div class="contribution-number">01</div>
+          <div class="contribution-body"><h3>Stable constrained PPO</h3><p>RPD-PPO regularises both policy and multiplier updates while retaining the standard PPO-Clip training pipeline.</p><p class="contribution-evidence"><strong>Outcome</strong><span>Safer final-policy iterates with stabilised policy-multiplier dynamics.</span></p></div>
+        </article>
+        <article class="contribution-row">
+          <div class="contribution-number">02</div>
+          <div class="contribution-body"><h3>Fixed penalties are insufficient</h3><p>We expose the scalarisation fallacy using fixed penalty weights extracted from RPD-PPO's stabilised dual variables.</p><p class="contribution-evidence"><strong>Outcome</strong><span>Scalarised PPO still violates both safety constraints.</span></p></div>
+        </article>
+        <article class="contribution-row">
+          <div class="contribution-number">03</div>
+          <div class="contribution-body"><h3>Safe humanoid navigation</h3><p>We evaluate a Unitree G1 navigating among static and dynamic obstacles in Isaac Sim.</p><p class="contribution-evidence"><strong>Outcome</strong><span>Lowest reported unsafe time at 1.6%, with competitive navigation performance.</span></p></div>
+        </article>
+      </div>
+    </div></div></div></section>
+
+    <section class="section section-compact" id="setup"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3 has-text-centered">Experimental Setup</h2>
+      <div class="content has-text-justified">
+        <p>We evaluate RPD-PPO in Isaac Sim with a Unitree G1 humanoid. Each episode takes place in an indoor environment with randomly generated goals, static obstacles, and dynamic obstacles. Dynamic obstacles move with speeds sampled between 0.5 and 2.0 m/s.</p>
+        <figure class="experimental-media-figure">
+          <div class="environment-media">
+            <video controls muted loop playsinline preload="metadata">
+              <source src="assets/rpd-ppo/videos/sim-video.mp4" type="video/mp4">
+              Your browser does not support the video element.
+            </video>
+          </div>
+          <figcaption><strong>Figure 2.</strong> Isaac Sim experimental environment. Models are trained using 2,048 parallel environments with randomly generated goals, static obstacles, and dynamic trajectories that vary in speed, curvature, and turning behaviour.</figcaption>
+        </figure>
+        <p>We compare RPD-PPO against three PPO-based baselines:</p>
+        <ul><li><strong>PPO</strong>, trained with a fixed scalarised reward;</li><li><strong>PPO-Lagrangian</strong>, an unregularised primal-dual PPO method;</li><li><strong>P3O</strong>, a constrained PPO method with a ReLU-style penalty on constraint violation.</li></ul>
+        <p>All methods use the same observation space, action space, policy architecture, rollout budget, PPO optimiser, and evaluation protocol. They differ only in how safety costs enter the policy update.</p>
+      </div>
+    </div></div></div></section>
+
+    <section class="section section-compact" id="results"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+      <h3 class="title is-4">Training stability and final-policy safety</h3>
+      <div class="content has-text-justified"><p>RPD-PPO achieves the best tradeoff between navigation performance and constraint satisfaction. Standard PPO obtains strong task performance, but violates both dynamic-obstacle and LiDAR-based safety constraints. PPO-Lagrangian drives violations down, but becomes overly conservative and suffers a large drop in return and success rate. P3O improves over PPO-Lagrangian, but its cost dynamics fluctuate during training and its final motion can remain conservative.</p><p>RPD-PPO maintains high return and success rate while keeping both safety violations close to the constraint boundary. This suggests that the regularised primal-dual update stabilises the policy-multiplier dynamics and produces a safer final policy iterate.</p></div>
+      <h3 class="title is-4">Scalarisation fallacy test</h3>
+      <div class="content has-text-justified"><p>To test whether a fixed scalarised reward can recover a safe policy, we train scalarised PPO using fixed penalty weights extracted from the stabilised dual variables of RPD-PPO. Even with this favourable choice, scalarised PPO violates both safety constraints. In contrast, RPD-PPO satisfies both constraints while maintaining competitive navigation performance. This shows that fixed reward scalarisation is not a reliable substitute for solving the CMDP directly.</p></div>
+      <figure class="results-figure">
+        <a href="assets/rpd-ppo/figures/results/4benchmarks_merged_comparison.pdf" title="Open the benchmark comparison as a PDF">
+          <img src="assets/rpd-ppo/figures/results/4benchmarks_merged_comparison.png" alt="Training curves comparing RPD-PPO with PPO, PPO-Lagrangian, and P3O">
+        </a>
+        <figcaption><strong>Figure 3.</strong> Training curves comparing RPD-PPO with PPO, PPO-Lagrangian, and P3O. RPD-PPO maintains competitive goal-directed return and success rate while keeping dynamic-obstacle and LiDAR-based cost violations near the constraint boundary. <a href="assets/rpd-ppo/figures/results/4benchmarks_merged_comparison.pdf">View PDF.</a></figcaption>
+      </figure>
+      <h3 class="title is-4">Robot-level safety</h3>
+      <div class="content has-text-justified">
+        <p>RPD-PPO also improves trajectory-level safety. In the reported safety statistics, RPD-PPO achieves the lowest unsafe-zone rate.</p>
+        <div class="table-container results-table-wrap"><table class="table is-fullwidth is-hoverable results-table"><thead><tr><th>Method</th><th class="has-text-right">Unsafe time</th><th class="has-text-right">Uncomfortable time</th></tr></thead><tbody>
+          <tr><td>PPO</td><td class="has-text-right">2.3%</td><td class="has-text-right">6.9%</td></tr><tr><td>PPO-Lagrangian</td><td class="has-text-right">1.7%</td><td class="has-text-right">4.9%</td></tr><tr><td>P3O</td><td class="has-text-right">1.9%</td><td class="has-text-right">5.2%</td></tr><tr class="is-highlighted"><td><strong>RPD-PPO</strong></td><td class="has-text-right"><strong>1.6%</strong></td><td class="has-text-right">5.0%</td></tr>
+        </tbody></table></div>
+        <p>This shows that improved constraint satisfaction translates into safer robot-level behaviour.</p>
+        <h4 class="title is-5 qualitative-title">Qualitative comparison of collision-aware navigation</h4>
+        <figure class="results-figure qualitative-comparison-figure">
+          <video controls muted loop playsinline preload="metadata" poster="assets/rpd-ppo/videos/comparison-poster.jpg">
+            <source src="assets/rpd-ppo/videos/comparison.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+          <figcaption><strong>Figure 4.</strong> Qualitative comparison of collision-aware navigation for PPO, PPO-Lagrangian, P3O, and RPD-PPO. RPD-PPO maintains greater clearance from nearby obstacles while progressing through the environment, consistent with improved constraint satisfaction.</figcaption>
+        </figure>
+      </div>
+      <h3 class="title is-4">Stress tests</h3>
+      <div class="content has-text-justified"><p>We further evaluate the final policies in denser navigation scenarios with more static and dynamic obstacles. Standard PPO spends more time near obstacles as the scenario becomes harder, while PPO-Lagrangian remains overly conservative and achieves low success rates.</p></div>
+      <div class="stress-test-figures">
+        <figure class="results-figure stress-test-figure">
+          <a href="assets/rpd-ppo/figures/results/medium_scenario_histogram.pdf" title="Open the medium-scenario histogram as a PDF">
+            <img src="assets/rpd-ppo/figures/results/medium_scenario_histogram.png" alt="Histogram of nearest-obstacle distance in the medium scenario">
+          </a>
+          <figcaption><strong>Figure 5.</strong> Medium-scenario obstacle-distance distribution. Average episode time is grouped by distance to the nearest obstacle for RPD-PPO, PPO, P3O, and PPO-Lagrangian. <a href="assets/rpd-ppo/figures/results/medium_scenario_histogram.pdf">View PDF.</a></figcaption>
+        </figure>
+        <figure class="results-figure stress-test-figure">
+          <a href="assets/rpd-ppo/figures/results/extreme_scenario_histogram.pdf" title="Open the difficult-scenario histogram as a PDF">
+            <img src="assets/rpd-ppo/figures/results/extreme_scenario_histogram.png" alt="Histogram of nearest-obstacle distance in the difficult scenario">
+          </a>
+          <figcaption><strong>Figure 6.</strong> Difficult-scenario obstacle-distance distribution. Average episode time is grouped by distance to the nearest obstacle for RPD-PPO, PPO, P3O, and PPO-Lagrangian. <a href="assets/rpd-ppo/figures/results/extreme_scenario_histogram.pdf">View PDF.</a></figcaption>
+        </figure>
+      </div>
+      <div class="content has-text-justified"><p>RPD-PPO remains competitive in difficult settings and matches the specified constraints tightly rather than becoming overly conservative. This suggests that RPD-PPO is well suited for CMDP-based safe navigation, while more conservative constraint thresholds may be useful for deployment in denser environments.</p></div>
+    </div></div></div></section>
+
+    <section class="section section-compact" id="takeaway"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths"><div class="notification takeaway-box">
+      <h2 class="title is-3">Takeaway</h2>
+      <p>RPD-PPO provides a practical way to train safe humanoid navigation policies with explicit constraints. Instead of relying on fixed reward penalties or heuristic constrained updates, it treats safe navigation as a CMDP and stabilises PPO training through regularised primal-dual updates.</p>
+      <p>The result is a final deployed policy that better satisfies safety constraints while preserving competitive navigation performance.</p>
+    </div></div></div></div></section>
+
+    <section class="section section-compact" id="limitations"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3 has-text-centered">Limitations and Future Work</h2>
+      <div class="content has-text-justified"><p>The current experiments use dynamic obstacles generated independently of the robot. This captures uncertainty in obstacle motion, but does not fully model strategic human behaviour where nearby agents may react to the robot.</p><p>The method also focuses on the policy-optimisation component and uses a fixed observation pipeline. RPD-PPO is modular and can be combined with improved perception, trajectory prediction, mapping systems, curriculum learning, or runtime safety filters.</p><p>Studying these integrations is an important direction for robust humanoid navigation in crowded real-world environments.</p></div>
+    </div></div></div></section>
+
+    <section class="section section-compact" id="bibtex"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3 has-text-centered">BibTeX</h2>
+      <div class="paper-links"><button id="bibtex-button" type="button" aria-label="Copy and show BibTeX citation" aria-controls="paper-bibtex" aria-expanded="true" data-tooltip="BibTeX"><img class="paper-resource-wordmark" src="assets/logos/bibtex.svg" alt="BibTeX" width="56" height="20"><span id="bibtex-status" class="copy-status" role="status" aria-live="polite"></span></button></div>
+      <div class="bibtex-block"><pre id="paper-bibtex" class="bibtex-citation" tabindex="0" aria-label="BibTeX citation"><code>@misc{anonymous2026rpdppo,
+  title  = {Regularised Constrained PPO for Stable and Safe Humanoid Navigation},
+  author = {Anonymous Author(s)},
+  year   = {2026},
+  note   = {Under review}
+}</code></pre></div>
+    </div></div></div></section>
+  
+    <p class="project-attribution">Adapted from the <a href="https://humanoid-research.github.io/RPD-PPO/">RPD-PPO project website</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Original template: <a href="https://nerfies.github.io/">Nerfies</a>.</p>
+  </main>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # Credits
 
+## RPD-PPO project page
+
+`work.html` adapts the content of the user's supplied `RPD-PPO-main.zip`, whose original page is [RPD-PPO](https://humanoid-research.github.io/RPD-PPO/). Its scientific text, equations, result values, and anonymous draft citation are preserved. The layout uses this personal website's shared styling, placeholder resource links are removed, and the absent setup poster is omitted. Files in `assets/rpd-ppo/` are copied unchanged from that archive. The original page specifies [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), which is retained for this adaptation, and credits the [Nerfies template](https://nerfies.github.io/). Attribution appears on the work page. Equations use MathJax 3.2.2 from jsDelivr, following the supplied page's MathJax configuration.
+
 The page is an original implementation inspired by the concise academic structure of [Jayden Teoh's website](https://jaydenteoh.github.io/) and the restrained styling of [Fellgate by 8B](https://8b.com/templates/fellgate/). No source code or personal images from either reference were copied. The blue accent complements the user's supplied portrait.
 
 `assets/images/profile.jpg` is the user's supplied profile photograph, copied without alteration. Its displayed framing is controlled by CSS.
