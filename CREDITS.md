@@ -32,3 +32,5 @@ Organization logos retain their source colors and proportions. They identify the
 - `assets/logos/bibtex.svg`: BibTeX wordmark by Grendelkhan, released into the public domain; [source and rights statement](https://commons.wikimedia.org/wiki/File:BibTeX_logo.svg), unchanged.
 
 - `assets/logos/kitemetric.svg`: [KiteMetric’s official website](https://kitemetric.com/vi/index.html#how), [original logo mark](https://kitemetric.com/favicon_6916a7ec58.svg), unchanged. Research Student dates (Aug 2019 - Sep 2020) were supplied by the user.
+
+- `assets/logos/tma-solutions.png`: [TMA Solutions’ official website](https://www.tmasolutions.com/), [original logo image](https://www.tmasolutions.com/TMA-logo.png), unchanged. CSS trims the empty blue outer margin for display. Software Engineer Intern dates (Aug 2018 - Apr 2019) were supplied by the user.

@@ -83,6 +83,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .logo-scpc { --crop-width: 88.000px; --crop-height: 40.489px; --image-width: 88.000px; --image-height: 40.489px; --image-left: 0.000px; --image-top: 0.000px; }
 .logo-icpc { --crop-width: 71.922px; --crop-height: 56.000px; --image-width: 71.922px; --image-height: 56.418px; --image-left: 0px; --image-top: 0px; }
 .logo-kitemetric { --crop-width: 56px; --crop-height: 56px; --image-width: 56px; --image-height: 56px; --image-left: 0px; --image-top: 0px; }
+.logo-tma-solutions { --crop-width: 88.000px; --crop-height: 41.333px; --image-width: 133.333px; --image-height: 133.333px; --image-left: -22.667px; --image-top: -46.000px; border-radius: 4px; }
 .logo-hcmus { --crop-width: 88.000px; --crop-height: 25.781px; --image-width: 89.684px; --image-height: 27.433px; --image-left: -0.583px; --image-top: -1.101px; }
 .award-placeholder .icon { width: 28px; height: 28px; color: var(--accent); }
 .entry-copy { min-width: 0; padding-top: 2px; }
