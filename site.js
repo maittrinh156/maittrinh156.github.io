@@ -6,6 +6,9 @@ if (document.getElementById('about')) {
       window.sessionStorage.setItem(homeScrollKey, JSON.stringify({
         x: window.scrollX,
         y: window.scrollY,
+        sections: Object.fromEntries([...document.querySelectorAll('.home-scroll')].map((section) => [
+          section.id, { x: section.scrollLeft, y: section.scrollTop },
+        ])),
       }));
     } catch {
       // Navigation still works when browser storage is unavailable.
@@ -24,6 +27,13 @@ if (document.getElementById('about')) {
       const position = JSON.parse(window.sessionStorage.getItem(homeScrollKey));
       if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.y)) return;
       window.requestAnimationFrame(() => {
+        for (const section of document.querySelectorAll('.home-scroll')) {
+          const saved = position.sections?.[section.id];
+          if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+            section.scrollLeft = Math.max(0, saved.x);
+            section.scrollTop = Math.max(0, saved.y);
+          }
+        }
         window.scrollTo({ left: Math.max(0, position.x), top: Math.max(0, position.y), behavior: 'auto' });
       });
     } catch {
