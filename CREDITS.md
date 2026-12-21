@@ -20,7 +20,7 @@ Organization logos retain their source colors and proportions. They identify the
 - `assets/logos/thoughtworks.png`: [Thoughtworks official brand page](https://www.thoughtworks.com/about-us/brand), [original 512px brand icon](https://www.thoughtworks.com/etc.clientlibs/thoughtworks/clientlibs/clientlib-site/resources/images/android-chrome-512x512.png), unchanged.
 - `assets/logos/visenze.png`: ViSenze, [company-uploaded logo on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ViSenze_logo_file.png), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), unchanged.
 - `assets/logos/hcmus.png`: [University of Science official English website](https://en.hcmus.edu.vn/), [original logo](https://en.hcmus.edu.vn/wp-content/uploads/2023/08/Logo-TA.png), unchanged.
-- `assets/logos/icpc.svg`: ICPC Foundation, [official press page](https://news.icpc.global/press/), [original SVG](https://news.icpc.global/icpc_foundation.svg), unchanged.
+- `assets/logos/acm-icpc.png`: ACM ICPC logo from the [JetBrains article selected by the user](https://blog.jetbrains.com/blog/2017/05/23/jetbrains-to-support-the-acm-icpc/), [original image](https://blog.jetbrains.com/wp-content/uploads/2017/05/icpc_logo.png). The source file is unchanged; CSS trims the empty outer margin for display.
 
 - `assets/logos/scpc.png`: Samsung Collegiate Programming Cup logo, from [Samsung Research’s 2018 SCPC page](https://research.samsung.com/2018scpc), [original image](https://cdn.codeground.org/nsr/lsr/images/newsevent/scpc/m_scpc_logo.png), unchanged.
 
