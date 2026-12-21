@@ -3,6 +3,7 @@
   --muted: #686868;
   --accent: #2457a7;
   --line: #e5e5e5;
+  --timeline: #a0a0a0;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -59,8 +60,8 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .experience-list { list-style: none; padding: 0 22px 0 0; margin: 0; }
 .experience-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 24px; margin: 0; padding-bottom: 20px; }
 .experience-list li:last-child { padding-bottom: 0; }
-.experience-list li::before { content: ""; position: absolute; right: -18px; top: 15px; bottom: -15px; width: 1px; background: #000; }
-.experience-list li::after { content: ""; position: absolute; right: -22px; top: 10px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #000; }
+.experience-list li::before { content: ""; position: absolute; right: -18px; top: 15px; bottom: -15px; width: 1px; background: var(--timeline); }
+.experience-list li::after { content: ""; position: absolute; right: -22px; top: 10px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: var(--timeline); box-shadow: 0 0 0 1px var(--timeline); }
 .experience-list li:last-child::before { display: none; }
 .entry-detail { display: block; color: #000; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.75; }
 .entry { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
@@ -81,6 +82,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .logo-visenze { --crop-width: 88.000px; --crop-height: 26.660px; --image-width: 94.370px; --image-height: 29.962px; --image-left: -1.887px; --image-top: -1.180px; }
 .logo-scpc { --crop-width: 88.000px; --crop-height: 40.489px; --image-width: 88.000px; --image-height: 40.489px; --image-left: 0.000px; --image-top: 0.000px; }
 .logo-icpc { --crop-width: 71.922px; --crop-height: 56.000px; --image-width: 71.922px; --image-height: 56.418px; --image-left: 0px; --image-top: 0px; }
+.logo-kitemetric { --crop-width: 56px; --crop-height: 56px; --image-width: 56px; --image-height: 56px; --image-left: 0px; --image-top: 0px; }
 .logo-hcmus { --crop-width: 88.000px; --crop-height: 25.781px; --image-width: 89.684px; --image-height: 27.433px; --image-left: -0.583px; --image-top: -1.101px; }
 .award-placeholder .icon { width: 28px; height: 28px; color: var(--accent); }
 .entry-copy { min-width: 0; padding-top: 2px; }

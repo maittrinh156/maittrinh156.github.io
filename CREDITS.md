@@ -30,3 +30,5 @@ Organization logos retain their source colors and proportions. They identify the
 - `assets/logos/arxiv.svg`: original-color small logomark from [arXiv's official documentation repository](https://github.com/arXiv/arxiv-docs/blob/develop/source/assets/arxiv-logomark-small-ORIG-COLORS.svg), unchanged. See [arXiv's brand assets](https://info.arxiv.org/brand/logos.html).
 - `assets/logos/rpd-ppo.svg`: the [paper project page's own favicon](https://humanoid-research.github.io/RPD-PPO/static/images/favicon.svg), unchanged.
 - `assets/logos/bibtex.svg`: BibTeX wordmark by Grendelkhan, released into the public domain; [source and rights statement](https://commons.wikimedia.org/wiki/File:BibTeX_logo.svg), unchanged.
+
+- `assets/logos/kitemetric.svg`: [KiteMetric’s official website](https://kitemetric.com/vi/index.html#how), [original logo mark](https://kitemetric.com/favicon_6916a7ec58.svg), unchanged. Research Student dates (Aug 2019 - Sep 2020) were supplied by the user.
