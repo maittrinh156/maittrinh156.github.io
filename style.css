@@ -18,7 +18,8 @@ body {
 }
 main { max-width: 790px; margin: 64px auto 32px; padding: 0 28px; }
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 36px; align-items: start; }
-.profile-photo { display: block; width: 176px; height: 210px; object-fit: cover; object-position: 65% 50%; border-radius: 5px; margin-top: 5px; }
+.profile-photo-frame { width: 176px; height: 176px; overflow: hidden; border-radius: 50%; margin-top: 5px; }
+.profile-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; transform: scale(1.2); transform-origin: 50% 13%; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -85,7 +86,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 @media (max-width: 560px) {
   main { margin-top: 32px; padding-inline: 22px; }
   .profile { grid-template-columns: 1fr; gap: 20px; }
-  .profile-photo { grid-row: 1; width: 144px; height: 168px; margin-top: 0; }
+  .profile-photo-frame { grid-row: 1; width: 144px; height: 144px; margin-top: 0; }
   h1 { font-size: 30px; }
   .experience-list li { display: block; }
   .date { display: block; margin-top: 3px; margin-left: 48px; }
@@ -96,7 +97,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
   main { max-width: none; margin: 0; padding: 0; }
   body { font-size: 11pt; }
   .profile { grid-template-columns: minmax(0, 1fr) 130px; gap: 24px; }
-  .profile-photo { grid-row: auto; width: 130px; height: 155px; }
+  .profile-photo-frame { grid-row: auto; width: 130px; height: 130px; }
   .publication { display: block; }
   .publication-preview { display: none; }
   .skip-link, details:not([open]) { display: none; }
