@@ -16,10 +16,10 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
-main { max-width: 860px; margin: 64px auto 32px; padding: 0 28px; }
-.profile { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 36px; align-items: start; }
-.profile-photo-frame { width: 176px; height: 210px; overflow: hidden; border-radius: 5px; margin-top: 5px; }
-.profile-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+main { max-width: 1040px; margin: 64px auto 32px; padding: 0 36px; }
+.profile { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: center; }
+.profile-photo-frame { width: 260px; height: 260px; overflow: hidden; border-radius: 5px; margin-top: 5px; }
+.profile-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -79,25 +79,32 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .date { color: #000; font-size: 14px; white-space: nowrap; }
 .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 12px; background: #fff; }
 .skip-link:focus { top: 8px; }
+@media (max-width: 768px) {
+  main { padding-inline: 14px; }
+  .profile { grid-template-columns: 1fr; gap: 20px; }
+  .profile-photo-frame { grid-row: 1; justify-self: center; width: 180px; height: 180px; margin-top: 0; }
+}
 @media (max-width: 640px) {
   .publication { grid-template-columns: 1fr; gap: 16px; }
   .publication-preview { width: min(100%, 320px); }
 }
 @media (max-width: 560px) {
-  main { margin-top: 32px; padding-inline: 22px; }
-  .profile { grid-template-columns: 1fr; gap: 20px; }
-  .profile-photo-frame { grid-row: 1; width: 144px; height: 168px; margin-top: 0; }
+  main { margin-top: 32px; }
   h1 { font-size: 30px; }
   .experience-list li { display: block; }
   .date { display: block; margin-top: 3px; margin-left: 48px; }
   .experience-list .date { padding-top: 0; }
   .organization-item .date { margin-left: 100px; }
 }
+@media (max-width: 480px) {
+  main { padding-inline: 12px; }
+}
 @media print {
   main { max-width: none; margin: 0; padding: 0; }
   body { font-size: 11pt; }
   .profile { grid-template-columns: minmax(0, 1fr) 130px; gap: 24px; }
   .profile-photo-frame { grid-row: auto; width: 130px; height: 155px; }
+  .profile-photo { object-position: 70% 50%; }
   .publication { display: block; }
   .publication-preview { display: none; }
   .skip-link, details:not([open]) { display: none; }
