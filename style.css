@@ -59,6 +59,16 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .organization-logo img { display: block; max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; }
 .organization-logo .logo-mark { width: 44px; height: 44px; }
 .organization-logo .logo-wide { width: 88px; }
+#experience .organization-logo, #awards .organization-logo { height: 56px; }
+.logo-crop { display: block; position: relative; flex: none; overflow: hidden; width: var(--crop-width); height: var(--crop-height); }
+.logo-crop img { position: absolute; max-width: none; max-height: none; width: var(--image-width); height: var(--image-height); left: var(--image-left); top: var(--image-top); }
+.logo-vinrobotics { --crop-width: 88.000px; --crop-height: 12.833px; --image-width: 88.000px; --image-height: 12.833px; --image-left: 0.000px; --image-top: 0.000px; }
+.logo-vinmotion { --crop-width: 88.000px; --crop-height: 50.453px; --image-width: 88.000px; --image-height: 50.453px; --image-left: 0.000px; --image-top: 0.000px; }
+.logo-realtime-robotics { --crop-width: 56.000px; --crop-height: 56.000px; --image-width: 56.000px; --image-height: 56.000px; --image-left: 0.000px; --image-top: 0.000px; }
+.logo-thoughtworks { --crop-width: 56.000px; --crop-height: 56.000px; --image-width: 56.000px; --image-height: 56.000px; --image-left: 0.000px; --image-top: 0.000px; }
+.logo-visenze { --crop-width: 88.000px; --crop-height: 26.660px; --image-width: 94.370px; --image-height: 29.962px; --image-left: -1.887px; --image-top: -1.180px; }
+.logo-scpc { --crop-width: 88.000px; --crop-height: 40.489px; --image-width: 88.000px; --image-height: 40.489px; --image-left: 0.000px; --image-top: 0.000px; }
+.logo-icpc { --crop-width: 78.815px; --crop-height: 56.000px; --image-width: 93.333px; --image-height: 72.593px; --image-left: -7.259px; --image-top: -8.296px; }
 .award-placeholder .icon { width: 28px; height: 28px; color: var(--accent); }
 .entry-copy { min-width: 0; padding-top: 2px; }
 .education-entry { align-items: flex-start; }

@@ -31,7 +31,7 @@ To create another copy, put these website files in a dedicated `YOUR-USERNAME.gi
 - `style.css`: colors, typography, and spacing.
 - `assets/images/profile.jpg`: your supplied portrait. CSS frames it without modifying the source image.
 - `assets/images/iclr-navigation-preview.gif`: looping simulation preview converted from your MP4 at 320px and 10 fps, retaining the full 20 seconds. Reduced-motion preferences show a still frame.
-- `assets/logos/`: actual organization logos for workplaces, education, SCPC, and ICPC. Sources are recorded in `CREDITS.md`.
+- `assets/logos/`: actual organization logos for workplaces, education, SCPC, and ICPC. Experience and award logos use CSS viewports to trim empty margins and fill an 88 × 56px area proportionally. Sources are recorded in `CREDITS.md`.
 - `assets/icons/sprite.svg`: remaining award and link icons. Profile links use locally stored GitHub and Gmail brand images in `assets/logos/`. The older Octicons mark remains in the sprite with its MIT license beside it.
 
 The page uses the current role: **Research Engineer at VinRobotics**. Update the opening text when a PhD affiliation is confirmed. No CV file is attached or included in the deployment package.
