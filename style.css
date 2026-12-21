@@ -25,10 +25,14 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 p { margin: 0 0 14px; }
 h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -1px; line-height: 1.3; }
-nav, .paper-links { display: flex; flex-wrap: wrap; gap: 18px; }
+nav { display: flex; flex-wrap: wrap; }
+.paper-links { display: flex; flex-wrap: nowrap; align-items: center; gap: 16px; }
 nav { gap: 4px; margin-top: 8px; margin-bottom: 24px; }
 .icon { display: inline-block; width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 nav a, .paper-links a { display: inline-flex; align-items: center; gap: 7px; }
+.paper-links a { flex: none; height: 28px; font-size: 14px; line-height: 1; white-space: nowrap; }
+.paper-resource-icon { display: block; width: 20px; height: 20px; flex: none; object-fit: contain; }
+.paper-resource-wordmark { display: block; width: 56px; height: 20px; flex: none; object-fit: contain; }
 .profile-link-icon { display: block; width: 30px; height: 30px; flex: none; object-fit: contain; }
 .profile-link-icon.github-icon { width: 36px; height: 36px; }
 nav a { width: 36px; height: 36px; justify-content: center; }
@@ -60,7 +64,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .organization-logo img { display: block; max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; }
 .organization-logo .logo-mark { width: 44px; height: 44px; }
 .organization-logo .logo-wide { width: 88px; }
-#experience .organization-logo, #awards .organization-logo { height: 56px; }
+#experience .organization-logo, #awards .organization-logo, .education-entry .organization-logo { height: 56px; }
 .logo-crop { display: block; position: relative; flex: none; overflow: hidden; width: var(--crop-width); height: var(--crop-height); }
 .logo-crop img { position: absolute; max-width: none; max-height: none; width: var(--image-width); height: var(--image-height); left: var(--image-left); top: var(--image-top); }
 .logo-vinrobotics { --crop-width: 88.000px; --crop-height: 12.833px; --image-width: 88.000px; --image-height: 12.833px; --image-left: 0.000px; --image-top: 0.000px; }
@@ -70,6 +74,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .logo-visenze { --crop-width: 88.000px; --crop-height: 26.660px; --image-width: 94.370px; --image-height: 29.962px; --image-left: -1.887px; --image-top: -1.180px; }
 .logo-scpc { --crop-width: 88.000px; --crop-height: 40.489px; --image-width: 88.000px; --image-height: 40.489px; --image-left: 0.000px; --image-top: 0.000px; }
 .logo-icpc { --crop-width: 71.922px; --crop-height: 56.000px; --image-width: 71.922px; --image-height: 56.418px; --image-left: 0px; --image-top: 0px; }
+.logo-hcmus { --crop-width: 88.000px; --crop-height: 25.781px; --image-width: 89.684px; --image-height: 27.433px; --image-left: -0.583px; --image-top: -1.101px; }
 .award-placeholder .icon { width: 28px; height: 28px; color: var(--accent); }
 .entry-copy { min-width: 0; padding-top: 2px; }
 .education-entry { align-items: flex-start; }

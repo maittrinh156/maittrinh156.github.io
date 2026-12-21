@@ -12,7 +12,7 @@ Biography, research, experience, education, and publication details come from th
 
 ## Organization logos
 
-Organization logos retain their source colors and proportions. They identify the listed affiliations and award; trademarks and other rights remain with their respective owners. Downloaded assets are stored locally, without third-party image requests on page load. Experience and award logos use CSS viewports to crop empty outer margins and maximize their displayed size; their colors, proportions, and source files are preserved.
+Organization logos retain their source colors and proportions. They identify the listed affiliations and award; trademarks and other rights remain with their respective owners. Downloaded assets are stored locally, without third-party image requests on page load. Experience, education, and award logos use CSS viewports to crop empty outer margins and maximize their displayed size; their colors, proportions, and source files are preserved.
 
 - `assets/logos/vinrobotics.svg`: [VinRobotics official website](https://vinrobotics.net/introduction), [original SVG](https://d3ua5x8wkveuo2.cloudfront.net/logo_with_text_2ca8be46af.svg), unchanged.
 - `assets/logos/vinmotion-gradient.png`: VinMotion gradient logo, downloaded unchanged from the [ITviec image selected by the user](https://itviec.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NjkwNzQ0MCwicHVyIjoiYmxvYl9pZCJ9fQ==--30f00460b3d669f2e3ae8b5a3498f5498426d98a/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJwbmciLCJyZXNpemVfdG9fbGltaXQiOlszMDAsMzAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--aa1464e8e6bcd982de6964c22807119ec733febd/logo%20-%20Gradient%20-%201.png).
@@ -26,3 +26,7 @@ Organization logos retain their source colors and proportions. They identify the
 
 - `assets/logos/github.png`: GitHub's official black mark from its [logo assets](https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png), displayed unchanged for the profile link. See the [GitHub brand toolkit](https://brand.github.com/foundations/logo).
 - `assets/logos/gmail.png`: Google's full-color Gmail icon from its [official branding asset server](https://www.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png), displayed unchanged for the email link.
+
+- `assets/logos/arxiv.svg`: original-color small logomark from [arXiv's official documentation repository](https://github.com/arXiv/arxiv-docs/blob/develop/source/assets/arxiv-logomark-small-ORIG-COLORS.svg), unchanged. See [arXiv's brand assets](https://info.arxiv.org/brand/logos.html).
+- `assets/logos/rpd-ppo.svg`: the [paper project page's own favicon](https://humanoid-research.github.io/RPD-PPO/static/images/favicon.svg), unchanged.
+- `assets/logos/bibtex.svg`: BibTeX wordmark by Grendelkhan, released into the public domain; [source and rights statement](https://commons.wikimedia.org/wiki/File:BibTeX_logo.svg), unchanged.
