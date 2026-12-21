@@ -57,11 +57,11 @@ sup { font-size: .7em; }
 details { margin-top: 10px; }
 summary { width: fit-content; color: var(--accent); cursor: pointer; }
 pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; line-height: 1.8; }
-.experience-list { list-style: none; padding: 0 22px 0 0; margin: 0; }
-.experience-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 24px; margin: 0; padding-bottom: 20px; }
+.experience-list { list-style: none; padding: 0; margin: 0; }
+.experience-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 56px; margin: 0; padding: 0 22px 20px 0; }
 .experience-list li:last-child { padding-bottom: 0; }
-.experience-list li::before { content: ""; position: absolute; right: -18px; top: 15px; bottom: -15px; width: 1px; background: var(--timeline); }
-.experience-list li::after { content: ""; position: absolute; right: -22px; top: 10px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: var(--timeline); box-shadow: 0 0 0 1px var(--timeline); }
+.experience-list li::before { content: ""; position: absolute; right: 4px; top: 15px; bottom: -15px; width: 1px; background: var(--timeline); }
+.experience-list li::after { content: ""; position: absolute; right: 0; top: 10px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: var(--timeline); box-shadow: 0 0 0 1px var(--timeline); }
 .experience-list li:last-child::before { display: none; }
 .entry-detail { display: block; color: #000; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.75; }
 .entry { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
@@ -101,15 +101,15 @@ nav a[data-tooltip]:hover::after, nav a[data-tooltip]:focus-visible::after { opa
 .experience-list .entry, .education-entry { transform-origin: left center; }
 .experience-list .date { transform-origin: right center; }
 .publication-info { transform-origin: left top; }
-nav a:focus-visible .profile-link-icon { transform: scale(1.12); }
-.paper-links a:focus-visible, .paper-links button:focus-visible { transform: scale(1.08); }
+nav a:focus-visible .profile-link-icon { transform: scale(1.2); }
+.paper-links a:focus-visible, .paper-links button:focus-visible { transform: scale(1.15); }
 @media screen and (hover: hover) and (pointer: fine) {
-  nav a:hover .profile-link-icon { transform: scale(1.12); }
-  .paper-links a:hover, .paper-links button:hover { transform: scale(1.08); }
-  .experience-list li:hover .entry, .experience-list li:hover .date { transform: scale(1.025); }
-  .education-entry:hover { transform: scale(1.015); }
-  .publication:hover .publication-info { transform: scale(1.015); }
-  .publication:hover .publication-preview img { transform: scale(1.035); }
+  nav a:hover .profile-link-icon { transform: scale(1.2); }
+  .paper-links a:hover, .paper-links button:hover { transform: scale(1.15); }
+  .experience-list li:hover .entry, .experience-list li:hover .date { transform: scale(1.06); }
+  .education-entry:hover { transform: scale(1.035); }
+  .publication:hover .publication-info { transform: scale(1.04); }
+  .publication:hover .publication-preview img { transform: scale(1.09); }
 }
 @media (prefers-reduced-motion: reduce) {
   .profile-link-icon, .paper-links a, .paper-links button, .experience-list .entry, .experience-list .date, .education-entry, .publication-info, .publication-preview img { transition: none; transform: none !important; }

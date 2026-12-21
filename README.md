@@ -48,4 +48,4 @@ See [CREDITS.md](CREDITS.md) for design references.
 
 Publication resources share one row: arXiv, the project page, and BibTeX. Clicking BibTeX reveals the citation below and copies it to the clipboard, showing “Copied!” after success. The downloadable source remains in `assets/citations/tran2027lastiterate.bib`. Experience and awards have grey timeline markers along their right edge, with the newest entries first.
 
-Email and GitHub icons show labels on hover and keyboard focus. Icons, experience and award entries, education, and publication content use subtle hover scaling on devices with a mouse; reduced-motion preferences disable scaling.
+Email and GitHub icons show labels on hover and keyboard focus. Icons, experience and award entries, education, and publication content use hover scaling on devices with a mouse; hovering anywhere within an experience or award row, including its empty space, enlarges the entry and date. Reduced-motion preferences disable scaling.
