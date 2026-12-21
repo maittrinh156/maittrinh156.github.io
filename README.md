@@ -1,6 +1,6 @@
 # Ha Mai Trinh Huynh - personal website
 
-A simple academic homepage for GitHub Pages. Plain HTML and CSS, with no JavaScript or build dependencies.
+A simple academic homepage for GitHub Pages. Plain HTML and CSS with a small script for copying and revealing BibTeX; no build dependencies.
 
 The profile layout pairs your face-centered photo with slightly rounded corners with a short biography, using a white background and blue links. The desktop layout has a 1040px maximum width and a 260 × 260px portrait, matching the sizing of the reference website. On small screens, the 180 × 180px photo appears above the introduction.
 
@@ -46,4 +46,4 @@ Checks local links, anchors, HTML structure, and asset references. Browser layou
 
 See [CREDITS.md](CREDITS.md) for design references.
 
-Publication resources share one row: arXiv, the project page, and a downloadable BibTeX citation in `assets/citations/tran2027lastiterate.bib`.
+Publication resources share one row: arXiv, the project page, and BibTeX. Clicking BibTeX reveals the citation below and copies it to the clipboard, showing “Copied!” after success. The downloadable source remains in `assets/citations/tran2027lastiterate.bib`. Experience and award dates have connected timeline markers, with the newest entries first.
