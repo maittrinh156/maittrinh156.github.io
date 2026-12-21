@@ -16,7 +16,7 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
-main { max-width: 790px; margin: 64px auto 32px; padding: 0 28px; }
+main { max-width: 860px; margin: 64px auto 32px; padding: 0 28px; }
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 36px; align-items: start; }
 .profile-photo-frame { width: 176px; height: 210px; overflow: hidden; border-radius: 5px; margin-top: 5px; }
 .profile-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; transform: scale(1.2); transform-origin: 50% 13%; }
