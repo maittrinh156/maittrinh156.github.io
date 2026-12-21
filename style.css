@@ -60,7 +60,9 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .organization-logo .logo-wide { width: 88px; }
 .award-placeholder .icon { width: 28px; height: 28px; color: var(--accent); }
 .entry-copy { min-width: 0; padding-top: 2px; }
+.education-entry { align-items: flex-start; }
 .education-entry p { margin-bottom: 0; }
+.education-thesis { margin-top: 8px; font-size: 14px; }
 .experience-list .date { padding-top: 3px; }
 .date { font-size: 13px; white-space: nowrap; }
 .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 12px; background: #fff; }

@@ -27,7 +27,7 @@ To create another copy, put these website files in a dedicated `YOUR-USERNAME.gi
 
 ## Edit
 
-- `index.html`: biography, publication, undergraduate thesis, experience, education, honors and awards, and links.
+- `index.html`: biography, publication, experience, education (including the undergraduate thesis), honors and awards, and links.
 - `style.css`: colors, typography, and spacing.
 - `assets/images/profile.jpg`: your supplied portrait. CSS frames it without modifying the source image.
 - `assets/images/iclr-navigation-preview.gif`: looping simulation preview converted from your MP4 at 320px and 10 fps, retaining the full 20 seconds. Reduced-motion preferences show a still frame.
