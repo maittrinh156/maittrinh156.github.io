@@ -2,7 +2,7 @@
 
 A simple academic homepage for GitHub Pages. Plain HTML and CSS, with no JavaScript or build dependencies.
 
-The profile layout pairs your circular, face-centered photo with a short biography, using a white background and blue links. On small screens, the photo appears above the introduction.
+The profile layout pairs your face-centered photo with slightly rounded corners with a short biography, using a white background and blue links. On small screens, the photo appears above the introduction.
 
 ## Preview
 
