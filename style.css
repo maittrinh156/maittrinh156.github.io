@@ -64,7 +64,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .education-entry p { margin-bottom: 0; }
 .education-thesis { margin-top: 8px; font-size: 14px; }
 .experience-list .date { padding-top: 3px; }
-.date { font-size: 13px; white-space: nowrap; }
+.date { font-size: 14px; white-space: nowrap; }
 .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 12px; background: #fff; }
 .skip-link:focus { top: 8px; }
 @media (max-width: 640px) {
