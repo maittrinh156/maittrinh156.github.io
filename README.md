@@ -46,4 +46,4 @@ Checks local links, anchors, HTML structure, and asset references. Browser layou
 
 See [CREDITS.md](CREDITS.md) for design references.
 
-Publication resources share one row: arXiv, the project page, and BibTeX. Clicking BibTeX reveals the citation below and copies it to the clipboard, showing “Copied!” after success. The downloadable source remains in `assets/citations/tran2027lastiterate.bib`. Experience and award dates have connected timeline markers, with the newest entries first.
+Publication resources share one row: arXiv, the project page, and BibTeX. Clicking BibTeX reveals the citation below and copies it to the clipboard, showing “Copied!” after success. The downloadable source remains in `assets/citations/tran2027lastiterate.bib`. Experience and awards have black timeline markers along their left edge, with the newest entries first.

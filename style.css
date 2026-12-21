@@ -56,9 +56,12 @@ sup { font-size: .7em; }
 details { margin-top: 10px; }
 summary { width: fit-content; color: var(--accent); cursor: pointer; }
 pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; line-height: 1.8; }
-.experience-list { list-style: none; padding: 0; margin: 0; }
+.experience-list { list-style: none; padding: 0 0 0 22px; margin: 0; }
 .experience-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 24px; margin: 0; padding-bottom: 20px; }
 .experience-list li:last-child { padding-bottom: 0; }
+.experience-list li::before { content: ""; position: absolute; left: -18px; top: 15px; bottom: -15px; width: 1px; background: #000; }
+.experience-list li::after { content: ""; position: absolute; left: -22px; top: 10px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #000; }
+.experience-list li:last-child::before { display: none; }
 .entry-detail { display: block; color: #000; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.75; }
 .entry { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .entry > .entry-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; color: var(--accent); background: #f2f6fc; border: 1px solid #e1e9f5; border-radius: 8px; }
@@ -84,10 +87,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 .education-entry { align-items: flex-start; }
 .education-entry p { margin-bottom: 0; }
 .education-thesis { margin-top: 8px; font-size: 14px; }
-.experience-list .date { position: relative; display: block; align-self: stretch; padding: 3px 0 0 22px; }
-.experience-list .date::before { content: ""; position: absolute; left: 4px; top: 15px; bottom: -35px; width: 1px; background: #c8d7ed; }
-.experience-list .date::after { content: ""; position: absolute; left: 0; top: 10px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.experience-list li:last-child .date::before { display: none; }
+.experience-list .date { display: block; padding-top: 3px; }
 .date { color: #000; font-size: 14px; white-space: nowrap; }
 .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 12px; background: #fff; }
 .skip-link:focus { top: 8px; }
@@ -103,11 +103,7 @@ pre { max-width: 100%; padding: 14px; background: #f6f6f6; white-space: pre-wrap
 @media (max-width: 560px) {
   main { margin-top: 32px; }
   h1 { font-size: 30px; }
-  .experience-list li { display: block; padding-left: 20px; }
-  .experience-list li::before { content: ""; position: absolute; left: 4px; top: 15px; bottom: -15px; width: 1px; background: #c8d7ed; }
-  .experience-list li::after { content: ""; position: absolute; left: 0; top: 10px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .experience-list li:last-child::before { display: none; }
-  .experience-list .date::before, .experience-list .date::after { display: none; }
+  .experience-list li { display: block; }
   .date { display: block; margin-top: 3px; margin-left: 48px; }
   .experience-list .date { padding: 0; }
   .organization-item .date { margin-left: 100px; }
