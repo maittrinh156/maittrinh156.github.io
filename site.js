@@ -16,7 +16,7 @@ if (document.getElementById('about')) {
   };
   window.addEventListener('pagehide', saveHomePosition);
   document.addEventListener('click', (event) => {
-    if (event.target.closest?.('a[href="work.html"]')) saveHomePosition();
+    if (event.target.closest?.('a[href="work.html"], a[href="blog.html"]')) saveHomePosition();
   });
   window.addEventListener('pageshow', () => {
     const homeUrl = new URL(window.location.href);
@@ -92,17 +92,19 @@ const bibtexButton = document.getElementById('bibtex-button');
 const bibtexCitation = document.getElementById('paper-bibtex');
 const bibtexStatus = document.getElementById('bibtex-status');
 
-bibtexButton.addEventListener('click', async () => {
-  bibtexCitation.hidden = false;
-  bibtexButton.setAttribute('aria-expanded', 'true');
-  bibtexStatus.textContent = '';
-  try {
-    await navigator.clipboard.writeText(bibtexCitation.textContent.trim());
-    bibtexStatus.textContent = 'Copied!';
-  } catch {
-    bibtexStatus.textContent = 'Copy failed';
-  }
-});
+if (bibtexButton && bibtexCitation && bibtexStatus) {
+  bibtexButton.addEventListener('click', async () => {
+    bibtexCitation.hidden = false;
+    bibtexButton.setAttribute('aria-expanded', 'true');
+    bibtexStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(bibtexCitation.textContent.trim());
+      bibtexStatus.textContent = 'Copied!';
+    } catch {
+      bibtexStatus.textContent = 'Copy failed';
+    }
+  });
+}
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if (!reducedMotion.matches) {

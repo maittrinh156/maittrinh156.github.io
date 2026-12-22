@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RPD-PPO: regularised primal-dual PPO for stable and safe humanoid navigation, presented by Ha Mai Trinh Huynh.">
-  <title>RPD-PPO | Ha Mai Trinh Huynh</title>
+  <meta name="description" content="Empirical results for regularised constrained PPO on the Unitree G1 humanoid, presented by Ha Mai Trinh Huynh.">
+  <title>Regularised primal-dual optimisation for navigation among static and dynamic obstacles with G1 | Ha Mai Trinh Huynh</title>
   <link rel="icon" href="assets/images/favicon.svg?v=robot-1" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=preview-read-more-1">
-  <script src="site.js?v=home-scroll-sections-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=arial-restored-1">
+  <script src="site.js?v=blog-1" defer></script>
   <script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
@@ -16,7 +16,8 @@
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
       <a href="index.html?restore=home">Home</a>
-      <span class="current-page" aria-current="page">RPD-PPO</span>
+      <a href="blog.html">Blog</a>
+      <span class="current-page" aria-current="page" title="Regularised primal-dual optimisation for navigation among static and dynamic obstacles with G1">Regularised primal-dual optimisation for navigation among static and dynamic obstacles with G1</span>
     </nav>
   </header>
   <div class="work-toolbar">
@@ -26,23 +27,18 @@
       </div>
       <nav aria-label="Page contents">
         <a href="#overview" aria-current="location">Overview</a>
-        <a href="#abstract">Abstract</a>
-        <a href="#motivation">Motivation</a>
         <a href="#method">Method</a>
         <a href="#contributions">Contributions</a>
         <a href="#setup">Experimental setup</a>
         <a href="#results">Results</a>
         <a href="#takeaway">Takeaway</a>
         <a href="#limitations">Limitations</a>
-        <a href="#bibtex">BibTeX</a>
       </nav>
     </aside>
   </div>
   <main id="main" class="work-page">
     <header class="work-header">
-      <p class="project-label">RPD-PPO</p>
-      <h1>Regularised Constrained PPO for Stable and Safe Humanoid Navigation</h1>
-      <p class="work-intro">Regularised primal-dual optimisation for navigation among static and dynamic obstacles with the Unitree G1 humanoid.</p>
+      <h1>Regularised primal-dual optimisation for navigation among static and dynamic obstacles with G1</h1>
     </header>
 <section class="section section-compact" id="overview"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths"><div class="notification tldr-box">
     <h2 class="title is-4 mb-3">At a glance</h2>
@@ -52,27 +48,6 @@
       <li>In Isaac Sim experiments with a Unitree G1 humanoid, RPD-PPO improves final-policy constraint satisfaction over PPO, PPO-Lagrangian, and P3O while maintaining competitive navigation performance.</li>
     </ul>
   </div></div></div></div></section>
-    <section class="section section-compact" id="abstract"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
-      <h2 class="title is-3 has-text-centered">Abstract</h2>
-      <div class="content has-text-justified">
-        <p>There is an increasing trend of deploying humanoid robots as general-purpose service agents in indoor environments shared with multiple human users. Unlike conventional robot navigation settings, such environments introduce a distinct challenge: humans must not be treated as static obstacles, but as dynamic agents with their own trajectories, personal space, and safety requirements.</p>
-        <p>Violating these requirements through collisions, excessive proximity, or abrupt motions poses direct risks to human well-being and undermines user trust. We formulate this problem as a constrained Markov decision process, where the robot must optimise navigation performance while satisfying explicit safety and comfort constraints.</p>
-        <p>Common PPO-based navigation methods often handle safety through fixed scalarised rewards or heuristic constrained updates. However, these approaches can still lead to constraint violation and lack last-iterate stability for the final deployed policy. To address this limitation, we propose <strong>Regularised Primal-Dual PPO (RPD-PPO)</strong>, a practical safe PPO algorithm rooted in regularised policy-gradient primal-dual theory.</p>
-        <p>RPD-PPO keeps PPO-Clip as the policy optimiser, while regularising both the policy and multiplier updates to stabilise constrained training. In humanoid navigation with static and dynamic obstacles, RPD-PPO improves final-policy constraint satisfaction over PPO-based baselines while maintaining competitive navigation efficiency.</p>
-      </div>
-    </div></div></div></section>
-
-    <section class="section section-compact" id="motivation"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
-      <h2 class="title is-3 has-text-centered">Motivation</h2>
-      <div class="content has-text-justified">
-        <p>Humanoid navigation in shared indoor spaces requires more than goal reaching. The robot must:</p>
-        <ul><li>avoid static obstacles such as walls and furniture,</li><li>maintain safe distance from nearby moving humans,</li><li>react to dynamic obstacles with uncertain future motion,</li><li>produce smooth and natural humanoid motion, and</li><li>satisfy safety constraints for the final policy used at deployment.</li></ul>
-        <p>A common approach is to train PPO with a fixed shaped reward:</p>
-        <div class="equation-block">\[r(s,a) - \lambda^\top c(s,a),\]</div>
-        <p>where the cost vector \(c\) encodes safety penalties. This is simple, but it reduces a constrained problem to a single unconstrained reward-shaping problem. In general, this reduction is incorrect. A fixed scalarised reward represents one static tradeoff between task performance and safety, while a CMDP requires explicit constraint satisfaction.</p>
-        <p class="key-statement">This mismatch is the <strong>scalarisation fallacy</strong>: safe navigation cannot be reliably solved by tuning a single fixed penalty coefficient.</p>
-      </div>
-    </div></div></div></section>
 
     <section class="section section-compact" id="method"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
       <h2 class="title is-3 has-text-centered">Method Overview</h2>
@@ -241,17 +216,6 @@
     <section class="section section-compact" id="limitations"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
       <h2 class="title is-3 has-text-centered">Limitations and Future Work</h2>
       <div class="content has-text-justified"><p>The current experiments use dynamic obstacles generated independently of the robot. This captures uncertainty in obstacle motion, but does not fully model strategic human behaviour where nearby agents may react to the robot.</p><p>The method also focuses on the policy-optimisation component and uses a fixed observation pipeline. RPD-PPO is modular and can be combined with improved perception, trajectory prediction, mapping systems, curriculum learning, or runtime safety filters.</p><p>Studying these integrations is an important direction for robust humanoid navigation in crowded real-world environments.</p></div>
-    </div></div></div></section>
-
-    <section class="section section-compact" id="bibtex"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
-      <h2 class="title is-3 has-text-centered">BibTeX</h2>
-      <div class="paper-links"><button id="bibtex-button" type="button" aria-label="Copy and show BibTeX citation" aria-controls="paper-bibtex" aria-expanded="true" data-tooltip="BibTeX"><img class="paper-resource-wordmark" src="assets/logos/bibtex.svg" alt="BibTeX" width="56" height="20"><span id="bibtex-status" class="copy-status" role="status" aria-live="polite"></span></button></div>
-      <div class="bibtex-block"><pre id="paper-bibtex" class="bibtex-citation" tabindex="0" aria-label="BibTeX citation"><code>@misc{anonymous2026rpdppo,
-  title  = {Regularised Constrained PPO for Stable and Safe Humanoid Navigation},
-  author = {Anonymous Author(s)},
-  year   = {2026},
-  note   = {Under review}
-}</code></pre></div>
     </div></div></div></section>
   
     <p class="project-attribution">Adapted from the <a href="https://humanoid-research.github.io/RPD-PPO/">RPD-PPO project website</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Original template: <a href="https://nerfies.github.io/">Nerfies</a>.</p>
