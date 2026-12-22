@@ -1,5 +1,9 @@
 # Credits
 
+## Current visual styling
+
+Typography, colors, restrained borders, and minimal hover effects are adapted from [Hugo Bearblog](https://github.com/janraasch/hugo-bearblog) by Jan Raasch, based on [Bear Blog](https://bearblog.dev/). The source reference is its `layouts/partials/style.html`. This adaptation retains the existing static HTML arrangement, portrait framing, navigation positions, responsive columns, content, and local assets. Verdana and monospace are system fonts; no external font service is used. The full MIT license is retained in `assets/licenses/BEARBLOG-LICENSE.txt`.
+
 
 ## RPD-PPO project page
 
@@ -17,7 +21,7 @@ Biography, research, experience, education, and publication details come from th
 
 ## Organization logos
 
-Organization logos retain their source colors and proportions. They identify the listed affiliations and award; trademarks and other rights remain with their respective owners. Downloaded assets are stored locally, without third-party image requests on page load. Experience, education, and award logos use CSS viewports to crop empty outer margins and maximize their displayed size; their colors, proportions, and source files are preserved.
+Organization logos retain their original colors and proportions. The Bearblog adaptation adjusts only displayed size, proportional crops, and subtle corner rounding. No grayscale, inversion, or opacity filters are applied; source image files are unchanged. They identify the listed affiliations and award; trademarks and other rights remain with their respective owners. Downloaded assets are stored locally, without third-party image requests on page load. Experience, education, and award logos use CSS viewports to crop empty outer margins and scale their displayed size consistently; their colors, proportions, and source files are preserved.
 
 - `assets/logos/vinrobotics.svg`: [VinRobotics official website](https://vinrobotics.net/introduction), [original SVG](https://d3ua5x8wkveuo2.cloudfront.net/logo_with_text_2ca8be46af.svg), unchanged.
 - `assets/logos/vinmotion-gradient.png`: VinMotion gradient logo, downloaded unchanged from the [ITviec image selected by the user](https://itviec.com/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NjkwNzQ0MCwicHVyIjoiYmxvYl9pZCJ9fQ==--30f00460b3d669f2e3ae8b5a3498f5498426d98a/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJwbmciLCJyZXNpemVfdG9fbGltaXQiOlszMDAsMzAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--aa1464e8e6bcd982de6964c22807119ec733febd/logo%20-%20Gradient%20-%201.png).
